@@ -33,7 +33,7 @@ A comprehensive quest system plugin for Minecraft Paper/Spigot servers. QuestTra
 ### Building from Source
 
 ```bash
-git clone https://github.com/yourusername/QuestTracker.git
+git clone https://github.com/BekoLolek/QuestTracker.git
 cd QuestTracker
 mvn clean package
 ```
@@ -223,7 +223,7 @@ Test your webhook with `/quest admin testdiscord`
 
 ## Support
 
-For issues and feature requests, please open an issue on [GitHub](https://github.com/yourusername/QuestTracker/issues).
+For issues and feature requests, please open an issue on [GitHub](https://github.com/BekoLolek/QuestTracker/issues).
 
 ## License
 
