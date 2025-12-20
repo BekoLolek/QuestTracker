@@ -1,0 +1,31 @@
+name: QuestTracker
+version: ${project.version}
+main: com.terranova.questtracker.QuestTracker
+api-version: '1.21'
+description: Quest system plugin for TerraNova geo server
+author: TerraNova
+website:
+
+depend: []
+softdepend:
+  - Vault
+  - PlaceholderAPI
+  - Parkour
+
+commands:
+  quest:
+    description: Open the quest menu or manage quests
+    usage: /<command> [menu|progress|abandon|reload|admin]
+    aliases: [quests, q]
+    permission: questtracker.use
+
+permissions:
+  questtracker.use:
+    description: Allows use of basic quest commands
+    default: true
+  questtracker.admin:
+    description: Allows use of admin quest commands
+    default: op
+  questtracker.reload:
+    description: Allows reloading the plugin config
+    default: op
