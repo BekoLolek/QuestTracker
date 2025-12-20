@@ -1,6 +1,6 @@
-# QuestTracker
+# QuestsRevamped
 
-A comprehensive quest system plugin for Minecraft Paper/Spigot servers. QuestTracker provides an engaging progression system with multiple quest categories, rewards, leaderboards, and Discord integration.
+A comprehensive quest system plugin for Minecraft Paper/Spigot servers. QuestsRevamped provides an engaging progression system with multiple quest categories, rewards, leaderboards, and Discord integration.
 
 ## Features
 
