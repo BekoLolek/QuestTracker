@@ -1,0 +1,96 @@
+# QuestTracker Configuration
+# BekoLolek Ecosystem — Quest System
+#
+# Optional Dependencies:
+# - Vault + Economy plugin: Required for money rewards
+# - PlaceholderAPI: Required for placeholders in holograms/scoreboards
+#
+# The plugin works without any of these — features are simply disabled.
+
+# General Settings
+settings:
+  # Prefix for all plugin messages
+  prefix: "&6[&eQuests&6] &r"
+
+  # Debug mode (for troubleshooting)
+  debug: false
+
+# Quest Settings
+quests:
+  # How many quests to show per category (one from each difficulty)
+  quests-per-category: 3
+
+  # Allow players to abandon quests
+  allow-abandon: true
+
+  # Cooldown after abandoning a quest (in hours)
+  # Players cannot accept new quests in that category until cooldown expires
+  abandon-cooldown-hours: 24
+
+  # Save player data interval (in minutes)
+  save-interval: 5
+
+# GUI Settings
+gui:
+  # Main menu title
+  main-menu-title: "&8&lQuest Menu"
+
+  # Category menu title (%category% is replaced)
+  category-menu-title: "&8&l%category% Quests"
+
+  # Quest selection menu title
+  quest-menu-title: "&8&lSelect a Quest"
+
+  # Active quest menu title
+  active-quest-title: "&8&lActive Quest"
+
+  # Menu size (9, 18, 27, 36, 45, 54)
+  menu-size: 27
+
+# Sound Settings (use VersionAdapter sound names)
+sounds:
+  # Sound when opening menu
+  menu-open: "BLOCK_CHEST_OPEN"
+
+  # Sound when accepting quest
+  quest-accept: "ENTITY_PLAYER_LEVELUP"
+
+  # Sound when completing quest
+  quest-complete: "UI_TOAST_CHALLENGE_COMPLETE"
+
+  # Sound when abandoning quest
+  quest-abandon: "ENTITY_VILLAGER_NO"
+
+# Messages (use & for color codes)
+messages:
+  quest-accepted: "&aYou have accepted the quest: &e%quest%"
+  quest-completed: "&a&lQuest Complete! &7You completed: &e%quest%"
+  quest-abandoned: "&cYou have abandoned the quest: &e%quest%"
+  quest-progress: "&7Progress: &e%current%&7/&e%target% &8(%percent%%)"
+  already-have-quest: "&cYou already have an active quest in this category!"
+  no-active-quest: "&cYou don't have an active quest in this category."
+  on-cooldown: "&cThis category is on cooldown! Time remaining: &e%time%"
+  cooldown-applied: "&7A &e%time% &7cooldown has been applied to &e%category% &7quests."
+  reward-money: "&a+$%amount%"
+  reward-points: "&a+%amount% Quest Points"
+  no-permission: "&cYou don't have permission to do that!"
+  config-reloaded: "&aConfiguration reloaded successfully!"
+
+# Discord Webhook Settings
+discord:
+  # Enable weekly leaderboard posts to Discord
+  enabled: false
+
+  # Discord webhook URL (create in Discord: Server Settings > Integrations > Webhooks)
+  webhook-url: "https://discord.com/api/webhooks/YOUR_WEBHOOK_URL_HERE"
+
+  # Server name displayed in the embed title
+  server-name: "BekoLolek"
+
+# Leaderboard Settings
+leaderboard:
+  # Number of entries to show per page
+  entries-per-page: 10
+
+  # Cache duration in seconds (how often leaderboards are recalculated)
+  cache-duration: 60

@@ -1,0 +1,37 @@
+name: QuestTracker
+version: '1'
+main: dev.bekololek.questtracker.Main
+api-version: '1.19'
+description: Multi-category quest system with item collection, movement, and combat challenges
+author: Lolek
+website:
+
+depend:
+  - VersionAdapter
+softdepend:
+  - Vault
+  - PlaceholderAPI
+
+commands:
+  questtracker:
+    description: Open the quest menu or manage quests
+    usage: /<command> [menu|progress|stats|leaderboard|abandon|reload|admin|help]
+    aliases: [quest, qt]
+    permission: questtracker.use
+
+permissions:
+  questtracker.use:
+    description: Allows use of basic quest commands and menus
+    default: true
+  questtracker.admin:
+    description: Allows use of admin quest commands
+    default: op
+  questtracker.reload:
+    description: Allows reloading config and quests
+    default: op
+  questtracker.stats:
+    description: Allows viewing own stats
+    default: true
+  questtracker.stats.others:
+    description: Allows viewing other players stats
+    default: op

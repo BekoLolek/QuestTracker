@@ -1,0 +1,922 @@
+# QuestTracker Quests Configuration
+# BekoLolek Ecosystem
+#
+# Rewards: Easy=$1000, Medium=$5000, Hard=$20000
+# Points: Easy=1, Medium=3, Hard=7
+
+quests:
+  # ============================================
+  # COMBAT QUESTS
+  # ============================================
+
+  # --- Zombie (10/25/100) ---
+  kill_zombie_easy:
+    name: "Zombie Hunter"
+    description: "Kill 10 zombies"
+    category: COMBAT
+    difficulty: EASY
+    type: KILL_MOB
+    target: ZOMBIE
+    amount: 10
+    display-item: ROTTEN_FLESH
+    rewards:
+      money: 1000
+      points: 1
+
+  kill_zombie_medium:
+    name: "Zombie Slayer"
+    description: "Kill 25 zombies"
+    category: COMBAT
+    difficulty: MEDIUM
+    type: KILL_MOB
+    target: ZOMBIE
+    amount: 25
+    display-item: ZOMBIE_HEAD
+    rewards:
+      money: 5000
+      points: 3
+
+  kill_zombie_hard:
+    name: "Zombie Exterminator"
+    description: "Kill 100 zombies"
+    category: COMBAT
+    difficulty: HARD
+    type: KILL_MOB
+    target: ZOMBIE
+    amount: 100
+    display-item: ZOMBIE_HEAD
+    rewards:
+      money: 20000
+      points: 7
+
+  # --- Skeleton (10/25/100) ---
+  kill_skeleton_easy:
+    name: "Bone Collector"
+    description: "Kill 10 skeletons"
+    category: COMBAT
+    difficulty: EASY
+    type: KILL_MOB
+    target: SKELETON
+    amount: 10
+    display-item: BONE
+    rewards:
+      money: 1000
+      points: 1
+
+  kill_skeleton_medium:
+    name: "Skeleton Slayer"
+    description: "Kill 25 skeletons"
+    category: COMBAT
+    difficulty: MEDIUM
+    type: KILL_MOB
+    target: SKELETON
+    amount: 25
+    display-item: SKELETON_SKULL
+    rewards:
+      money: 5000
+      points: 3
+
+  kill_skeleton_hard:
+    name: "Skeleton Annihilator"
+    description: "Kill 100 skeletons"
+    category: COMBAT
+    difficulty: HARD
+    type: KILL_MOB
+    target: SKELETON
+    amount: 100
+    display-item: SKELETON_SKULL
+    rewards:
+      money: 20000
+      points: 7
+
+  # --- Spider (10/25/100) ---
+  kill_spider_easy:
+    name: "Spider Hunter"
+    description: "Kill 10 spiders"
+    category: COMBAT
+    difficulty: EASY
+    type: KILL_MOB
+    target: SPIDER
+    amount: 10
+    display-item: SPIDER_EYE
+    rewards:
+      money: 1000
+      points: 1
+
+  kill_spider_medium:
+    name: "Spider Slayer"
+    description: "Kill 25 spiders"
+    category: COMBAT
+    difficulty: MEDIUM
+    type: KILL_MOB
+    target: SPIDER
+    amount: 25
+    display-item: SPIDER_EYE
+    rewards:
+      money: 5000
+      points: 3
+
+  kill_spider_hard:
+    name: "Arachnid Exterminator"
+    description: "Kill 100 spiders"
+    category: COMBAT
+    difficulty: HARD
+    type: KILL_MOB
+    target: SPIDER
+    amount: 100
+    display-item: FERMENTED_SPIDER_EYE
+    rewards:
+      money: 20000
+      points: 7
+
+  # --- Creeper (5/15/50) ---
+  kill_creeper_easy:
+    name: "Creeper Hunter"
+    description: "Kill 5 creepers"
+    category: COMBAT
+    difficulty: EASY
+    type: KILL_MOB
+    target: CREEPER
+    amount: 5
+    display-item: GUNPOWDER
+    rewards:
+      money: 1000
+      points: 1
+
+  kill_creeper_medium:
+    name: "Creeper Slayer"
+    description: "Kill 15 creepers"
+    category: COMBAT
+    difficulty: MEDIUM
+    type: KILL_MOB
+    target: CREEPER
+    amount: 15
+    display-item: CREEPER_HEAD
+    rewards:
+      money: 5000
+      points: 3
+
+  kill_creeper_hard:
+    name: "Creeper Exterminator"
+    description: "Kill 50 creepers"
+    category: COMBAT
+    difficulty: HARD
+    type: KILL_MOB
+    target: CREEPER
+    amount: 50
+    display-item: CREEPER_HEAD
+    rewards:
+      money: 20000
+      points: 7
+
+  # --- Enderman (5/15/50) ---
+  kill_enderman_easy:
+    name: "Enderman Hunter"
+    description: "Kill 5 endermen"
+    category: COMBAT
+    difficulty: EASY
+    type: KILL_MOB
+    target: ENDERMAN
+    amount: 5
+    display-item: ENDER_PEARL
+    rewards:
+      money: 1000
+      points: 1
+
+  kill_enderman_medium:
+    name: "Enderman Slayer"
+    description: "Kill 15 endermen"
+    category: COMBAT
+    difficulty: MEDIUM
+    type: KILL_MOB
+    target: ENDERMAN
+    amount: 15
+    display-item: ENDER_PEARL
+    rewards:
+      money: 5000
+      points: 3
+
+  kill_enderman_hard:
+    name: "Enderman Exterminator"
+    description: "Kill 50 endermen"
+    category: COMBAT
+    difficulty: HARD
+    type: KILL_MOB
+    target: ENDERMAN
+    amount: 50
+    display-item: ENDER_EYE
+    rewards:
+      money: 20000
+      points: 7
+
+  # --- Slime (3/10/25) ---
+  kill_slime_easy:
+    name: "Slime Hunter"
+    description: "Kill 3 slimes"
+    category: COMBAT
+    difficulty: EASY
+    type: KILL_MOB
+    target: SLIME
+    amount: 3
+    display-item: SLIME_BALL
+    rewards:
+      money: 1000
+      points: 1
+
+  kill_slime_medium:
+    name: "Slime Slayer"
+    description: "Kill 10 slimes"
+    category: COMBAT
+    difficulty: MEDIUM
+    type: KILL_MOB
+    target: SLIME
+    amount: 10
+    display-item: SLIME_BALL
+    rewards:
+      money: 5000
+      points: 3
+
+  kill_slime_hard:
+    name: "Slime Exterminator"
+    description: "Kill 25 slimes"
+    category: COMBAT
+    difficulty: HARD
+    type: KILL_MOB
+    target: SLIME
+    amount: 25
+    display-item: SLIME_BLOCK
+    rewards:
+      money: 20000
+      points: 7
+
+  # --- Wither Skeleton (3/10/25) ---
+  kill_wither_skeleton_easy:
+    name: "Wither Skeleton Hunter"
+    description: "Kill 3 wither skeletons"
+    category: COMBAT
+    difficulty: EASY
+    type: KILL_MOB
+    target: WITHER_SKELETON
+    amount: 3
+    display-item: COAL
+    rewards:
+      money: 1000
+      points: 1
+
+  kill_wither_skeleton_medium:
+    name: "Wither Skeleton Slayer"
+    description: "Kill 10 wither skeletons"
+    category: COMBAT
+    difficulty: MEDIUM
+    type: KILL_MOB
+    target: WITHER_SKELETON
+    amount: 10
+    display-item: WITHER_SKELETON_SKULL
+    rewards:
+      money: 5000
+      points: 3
+
+  kill_wither_skeleton_hard:
+    name: "Fortress Champion"
+    description: "Kill 25 wither skeletons"
+    category: COMBAT
+    difficulty: HARD
+    type: KILL_MOB
+    target: WITHER_SKELETON
+    amount: 25
+    display-item: WITHER_SKELETON_SKULL
+    rewards:
+      money: 20000
+      points: 7
+
+  # --- Piglin Brute (3/10/25) ---
+  kill_piglin_brute_easy:
+    name: "Brute Hunter"
+    description: "Kill 3 piglin brutes"
+    category: COMBAT
+    difficulty: EASY
+    type: KILL_MOB
+    target: PIGLIN_BRUTE
+    amount: 3
+    display-item: GOLDEN_AXE
+    rewards:
+      money: 1000
+      points: 1
+
+  kill_piglin_brute_medium:
+    name: "Brute Slayer"
+    description: "Kill 10 piglin brutes"
+    category: COMBAT
+    difficulty: MEDIUM
+    type: KILL_MOB
+    target: PIGLIN_BRUTE
+    amount: 10
+    display-item: GOLDEN_AXE
+    rewards:
+      money: 5000
+      points: 3
+
+  kill_piglin_brute_hard:
+    name: "Bastion Conqueror"
+    description: "Kill 25 piglin brutes"
+    category: COMBAT
+    difficulty: HARD
+    type: KILL_MOB
+    target: PIGLIN_BRUTE
+    amount: 25
+    display-item: GILDED_BLACKSTONE
+    rewards:
+      money: 20000
+      points: 7
+
+  # ============================================
+  # ITEM QUESTS - FLOWERS
+  # ============================================
+
+  collect_poppy_easy:
+    name: "Poppy Picker"
+    description: "Harvest 5 poppies"
+    category: ITEM
+    difficulty: EASY
+    type: COLLECT_ITEM
+    target: POPPY
+    amount: 5
+    display-item: POPPY
+    rewards:
+      money: 1000
+      points: 1
+
+  collect_poppy_medium:
+    name: "Poppy Gatherer"
+    description: "Harvest 15 poppies"
+    category: ITEM
+    difficulty: MEDIUM
+    type: COLLECT_ITEM
+    target: POPPY
+    amount: 15
+    display-item: POPPY
+    rewards:
+      money: 5000
+      points: 3
+
+  collect_dandelion_easy:
+    name: "Dandelion Picker"
+    description: "Harvest 5 dandelions"
+    category: ITEM
+    difficulty: EASY
+    type: COLLECT_ITEM
+    target: DANDELION
+    amount: 5
+    display-item: DANDELION
+    rewards:
+      money: 1000
+      points: 1
+
+  collect_dandelion_medium:
+    name: "Dandelion Gatherer"
+    description: "Harvest 15 dandelions"
+    category: ITEM
+    difficulty: MEDIUM
+    type: COLLECT_ITEM
+    target: DANDELION
+    amount: 15
+    display-item: DANDELION
+    rewards:
+      money: 5000
+      points: 3
+
+  collect_cornflower_easy:
+    name: "Cornflower Picker"
+    description: "Harvest 5 cornflowers"
+    category: ITEM
+    difficulty: EASY
+    type: COLLECT_ITEM
+    target: CORNFLOWER
+    amount: 5
+    display-item: CORNFLOWER
+    rewards:
+      money: 1000
+      points: 1
+
+  collect_cornflower_medium:
+    name: "Cornflower Gatherer"
+    description: "Harvest 15 cornflowers"
+    category: ITEM
+    difficulty: MEDIUM
+    type: COLLECT_ITEM
+    target: CORNFLOWER
+    amount: 15
+    display-item: CORNFLOWER
+    rewards:
+      money: 5000
+      points: 3
+
+  # ============================================
+  # ITEM QUESTS - LOGS
+  # ============================================
+
+  collect_oak_log_easy:
+    name: "Oak Logger"
+    description: "Chop 20 oak logs"
+    category: ITEM
+    difficulty: EASY
+    type: COLLECT_ITEM
+    target: OAK_LOG
+    amount: 20
+    display-item: OAK_LOG
+    rewards:
+      money: 1000
+      points: 1
+
+  collect_oak_log_medium:
+    name: "Oak Lumberjack"
+    description: "Chop 64 oak logs"
+    category: ITEM
+    difficulty: MEDIUM
+    type: COLLECT_ITEM
+    target: OAK_LOG
+    amount: 64
+    display-item: OAK_LOG
+    rewards:
+      money: 5000
+      points: 3
+
+  collect_birch_log_easy:
+    name: "Birch Logger"
+    description: "Chop 20 birch logs"
+    category: ITEM
+    difficulty: EASY
+    type: COLLECT_ITEM
+    target: BIRCH_LOG
+    amount: 20
+    display-item: BIRCH_LOG
+    rewards:
+      money: 1000
+      points: 1
+
+  collect_birch_log_medium:
+    name: "Birch Lumberjack"
+    description: "Chop 64 birch logs"
+    category: ITEM
+    difficulty: MEDIUM
+    type: COLLECT_ITEM
+    target: BIRCH_LOG
+    amount: 64
+    display-item: BIRCH_LOG
+    rewards:
+      money: 5000
+      points: 3
+
+  collect_spruce_log_easy:
+    name: "Spruce Logger"
+    description: "Chop 20 spruce logs"
+    category: ITEM
+    difficulty: EASY
+    type: COLLECT_ITEM
+    target: SPRUCE_LOG
+    amount: 20
+    display-item: SPRUCE_LOG
+    rewards:
+      money: 1000
+      points: 1
+
+  collect_spruce_log_medium:
+    name: "Spruce Lumberjack"
+    description: "Chop 64 spruce logs"
+    category: ITEM
+    difficulty: MEDIUM
+    type: COLLECT_ITEM
+    target: SPRUCE_LOG
+    amount: 64
+    display-item: SPRUCE_LOG
+    rewards:
+      money: 5000
+      points: 3
+
+  # ============================================
+  # ITEM QUESTS - ORES
+  # ============================================
+
+  collect_raw_iron_easy:
+    name: "Iron Prospector"
+    description: "Mine 15 iron ore"
+    category: ITEM
+    difficulty: EASY
+    type: COLLECT_ITEM
+    target: RAW_IRON
+    amount: 15
+    display-item: RAW_IRON
+    rewards:
+      money: 1000
+      points: 1
+
+  collect_raw_iron_medium:
+    name: "Iron Miner"
+    description: "Mine 30 iron ore"
+    category: ITEM
+    difficulty: MEDIUM
+    type: COLLECT_ITEM
+    target: RAW_IRON
+    amount: 30
+    display-item: RAW_IRON
+    rewards:
+      money: 5000
+      points: 3
+
+  collect_coal_easy:
+    name: "Coal Digger"
+    description: "Mine 15 coal ore"
+    category: ITEM
+    difficulty: EASY
+    type: COLLECT_ITEM
+    target: COAL
+    amount: 15
+    display-item: COAL
+    rewards:
+      money: 1000
+      points: 1
+
+  collect_coal_medium:
+    name: "Coal Miner"
+    description: "Mine 30 coal ore"
+    category: ITEM
+    difficulty: MEDIUM
+    type: COLLECT_ITEM
+    target: COAL
+    amount: 30
+    display-item: COAL
+    rewards:
+      money: 5000
+      points: 3
+
+  collect_raw_gold_medium:
+    name: "Gold Prospector"
+    description: "Mine 10 gold ore"
+    category: ITEM
+    difficulty: MEDIUM
+    type: COLLECT_ITEM
+    target: RAW_GOLD
+    amount: 10
+    display-item: RAW_GOLD
+    rewards:
+      money: 5000
+      points: 3
+
+  collect_raw_gold_hard:
+    name: "Gold Rush Master"
+    description: "Mine 30 gold ore"
+    category: ITEM
+    difficulty: HARD
+    type: COLLECT_ITEM
+    target: RAW_GOLD
+    amount: 30
+    display-item: RAW_GOLD
+    rewards:
+      money: 20000
+      points: 7
+
+  collect_diamond_medium:
+    name: "Diamond Seeker"
+    description: "Mine 10 diamond ore"
+    category: ITEM
+    difficulty: MEDIUM
+    type: COLLECT_ITEM
+    target: DIAMOND
+    amount: 10
+    display-item: DIAMOND
+    rewards:
+      money: 5000
+      points: 3
+
+  collect_diamond_hard:
+    name: "Diamond Master"
+    description: "Mine 30 diamond ore"
+    category: ITEM
+    difficulty: HARD
+    type: COLLECT_ITEM
+    target: DIAMOND
+    amount: 30
+    display-item: DIAMOND
+    rewards:
+      money: 20000
+      points: 7
+
+  # ============================================
+  # ITEM QUESTS - CROPS
+  # ============================================
+
+  collect_wheat_easy:
+    name: "Wheat Harvester"
+    description: "Harvest 25 fully grown wheat"
+    category: ITEM
+    difficulty: EASY
+    type: COLLECT_ITEM
+    target: WHEAT
+    amount: 25
+    display-item: WHEAT
+    rewards:
+      money: 1000
+      points: 1
+
+  collect_wheat_medium:
+    name: "Wheat Farmer"
+    description: "Harvest 50 fully grown wheat"
+    category: ITEM
+    difficulty: MEDIUM
+    type: COLLECT_ITEM
+    target: WHEAT
+    amount: 50
+    display-item: WHEAT
+    rewards:
+      money: 5000
+      points: 3
+
+  collect_wheat_hard:
+    name: "Wheat Master"
+    description: "Harvest 100 fully grown wheat"
+    category: ITEM
+    difficulty: HARD
+    type: COLLECT_ITEM
+    target: WHEAT
+    amount: 100
+    display-item: HAY_BLOCK
+    rewards:
+      money: 20000
+      points: 7
+
+  collect_carrot_easy:
+    name: "Carrot Harvester"
+    description: "Harvest 25 fully grown carrots"
+    category: ITEM
+    difficulty: EASY
+    type: COLLECT_ITEM
+    target: CARROT
+    amount: 25
+    display-item: CARROT
+    rewards:
+      money: 1000
+      points: 1
+
+  collect_carrot_medium:
+    name: "Carrot Farmer"
+    description: "Harvest 50 fully grown carrots"
+    category: ITEM
+    difficulty: MEDIUM
+    type: COLLECT_ITEM
+    target: CARROT
+    amount: 50
+    display-item: CARROT
+    rewards:
+      money: 5000
+      points: 3
+
+  collect_carrot_hard:
+    name: "Carrot Master"
+    description: "Harvest 100 fully grown carrots"
+    category: ITEM
+    difficulty: HARD
+    type: COLLECT_ITEM
+    target: CARROT
+    amount: 100
+    display-item: GOLDEN_CARROT
+    rewards:
+      money: 20000
+      points: 7
+
+  collect_potato_easy:
+    name: "Potato Harvester"
+    description: "Harvest 25 fully grown potatoes"
+    category: ITEM
+    difficulty: EASY
+    type: COLLECT_ITEM
+    target: POTATO
+    amount: 25
+    display-item: POTATO
+    rewards:
+      money: 1000
+      points: 1
+
+  collect_potato_medium:
+    name: "Potato Farmer"
+    description: "Harvest 50 fully grown potatoes"
+    category: ITEM
+    difficulty: MEDIUM
+    type: COLLECT_ITEM
+    target: POTATO
+    amount: 50
+    display-item: POTATO
+    rewards:
+      money: 5000
+      points: 3
+
+  collect_potato_hard:
+    name: "Potato Master"
+    description: "Harvest 100 fully grown potatoes"
+    category: ITEM
+    difficulty: HARD
+    type: COLLECT_ITEM
+    target: POTATO
+    amount: 100
+    display-item: BAKED_POTATO
+    rewards:
+      money: 20000
+      points: 7
+
+  collect_beetroot_easy:
+    name: "Beetroot Harvester"
+    description: "Harvest 25 fully grown beetroots"
+    category: ITEM
+    difficulty: EASY
+    type: COLLECT_ITEM
+    target: BEETROOT
+    amount: 25
+    display-item: BEETROOT
+    rewards:
+      money: 1000
+      points: 1
+
+  collect_beetroot_medium:
+    name: "Beetroot Farmer"
+    description: "Harvest 50 fully grown beetroots"
+    category: ITEM
+    difficulty: MEDIUM
+    type: COLLECT_ITEM
+    target: BEETROOT
+    amount: 50
+    display-item: BEETROOT
+    rewards:
+      money: 5000
+      points: 3
+
+  collect_beetroot_hard:
+    name: "Beetroot Master"
+    description: "Harvest 100 fully grown beetroots"
+    category: ITEM
+    difficulty: HARD
+    type: COLLECT_ITEM
+    target: BEETROOT
+    amount: 100
+    display-item: BEETROOT_SOUP
+    rewards:
+      money: 20000
+      points: 7
+
+  # ============================================
+  # MOVEMENT QUESTS - RUN
+  # ============================================
+
+  run_easy:
+    name: "Short Jog"
+    description: "Run 150 blocks"
+    category: MOVEMENT
+    difficulty: EASY
+    type: RUN_DISTANCE
+    amount: 150
+    display-item: LEATHER_BOOTS
+    rewards:
+      money: 1000
+      points: 1
+
+  run_medium:
+    name: "Marathon Runner"
+    description: "Run 500 blocks"
+    category: MOVEMENT
+    difficulty: MEDIUM
+    type: RUN_DISTANCE
+    amount: 500
+    display-item: IRON_BOOTS
+    rewards:
+      money: 5000
+      points: 3
+
+  run_hard:
+    name: "Cross-Country Champion"
+    description: "Run 2000 blocks"
+    category: MOVEMENT
+    difficulty: HARD
+    type: RUN_DISTANCE
+    amount: 2000
+    display-item: DIAMOND_BOOTS
+    rewards:
+      money: 20000
+      points: 7
+
+  # ============================================
+  # MOVEMENT QUESTS - SWIM
+  # ============================================
+
+  swim_easy:
+    name: "Casual Swimmer"
+    description: "Swim 150 blocks"
+    category: MOVEMENT
+    difficulty: EASY
+    type: SWIM_DISTANCE
+    amount: 150
+    display-item: COD
+    rewards:
+      money: 1000
+      points: 1
+
+  swim_medium:
+    name: "Ocean Explorer"
+    description: "Swim 500 blocks"
+    category: MOVEMENT
+    difficulty: MEDIUM
+    type: SWIM_DISTANCE
+    amount: 500
+    display-item: TROPICAL_FISH
+    rewards:
+      money: 5000
+      points: 3
+
+  swim_hard:
+    name: "Aquatic Champion"
+    description: "Swim 2000 blocks"
+    category: MOVEMENT
+    difficulty: HARD
+    type: SWIM_DISTANCE
+    amount: 2000
+    display-item: HEART_OF_THE_SEA
+    rewards:
+      money: 20000
+      points: 7
+
+  # ============================================
+  # MOVEMENT QUESTS - JUMP
+  # ============================================
+
+  jump_easy:
+    name: "Hopper"
+    description: "Jump 150 times"
+    category: MOVEMENT
+    difficulty: EASY
+    type: JUMP
+    amount: 150
+    display-item: RABBIT_FOOT
+    rewards:
+      money: 1000
+      points: 1
+
+  jump_medium:
+    name: "Leap Master"
+    description: "Jump 500 times"
+    category: MOVEMENT
+    difficulty: MEDIUM
+    type: JUMP
+    amount: 500
+    display-item: SLIME_BALL
+    rewards:
+      money: 5000
+      points: 3
+
+  jump_hard:
+    name: "Jump King"
+    description: "Jump 2000 times"
+    category: MOVEMENT
+    difficulty: HARD
+    type: JUMP
+    amount: 2000
+    display-item: ELYTRA
+    rewards:
+      money: 20000
+      points: 7
+
+  # ============================================
+  # MOVEMENT QUESTS - CROUCH
+  # ============================================
+
+  crouch_easy:
+    name: "Sneaky"
+    description: "Crouch walk 50 blocks"
+    category: MOVEMENT
+    difficulty: EASY
+    type: CROUCH_DISTANCE
+    amount: 50
+    display-item: LEATHER_LEGGINGS
+    rewards:
+      money: 1000
+      points: 1
+
+  crouch_medium:
+    name: "Silent Stalker"
+    description: "Crouch walk 100 blocks"
+    category: MOVEMENT
+    difficulty: MEDIUM
+    type: CROUCH_DISTANCE
+    amount: 100
+    display-item: CHAINMAIL_LEGGINGS
+    rewards:
+      money: 5000
+      points: 3
+
+  crouch_hard:
+    name: "Shadow Master"
+    description: "Crouch walk 250 blocks"
+    category: MOVEMENT
+    difficulty: HARD
+    type: CROUCH_DISTANCE
+    amount: 250
+    display-item: DIAMOND_LEGGINGS
+    rewards:
+      money: 20000
+      points: 7
