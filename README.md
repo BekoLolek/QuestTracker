@@ -14,6 +14,7 @@ A Minecraft Paper plugin with a multi-category quest system featuring item colle
 - **Points System** — Global and per-category point tracking with leaderboards.
 - **Monthly Winners** — Automatic snapshots of top performers each month.
 - **Economy Integration** — Money rewards on completion via Vault.
+- **Custom Command Rewards** — Run any console command on completion (vanilla *or* other plugins) with placeholder support, e.g. give items, grant XP, run crate keys, broadcast messages.
 - **Discord Webhooks** — Weekly leaderboard posts and monthly winner announcements.
 - **Statistics & Leaderboards** — Tracks total points, quests completed, per-category points, money earned, and more.
 - **PlaceholderAPI Support** — 40+ placeholders for scoreboards, holograms, and displays.
@@ -94,28 +95,76 @@ All messages fully customizable with `&` color codes.
 
 ## Quest Definitions
 
-Quests are defined in `quests.yml`:
+Quests are defined in `quests.yml`. Each entry is keyed by a unique quest id:
 
 ```yaml
 quests:
-  collect_diamonds:
-    category: ITEM
-    type: COLLECT_ITEM
-    difficulty: HARD
-    target: 64
-    target-item: DIAMOND
-    name: "Diamond Hunter"
-    description: "Collect 64 diamonds"
+  collect_diamond_hard:
+    name: "Diamond Master"          # Display name
+    description: "Mine 30 diamond ore"
+    category: ITEM                  # ITEM | MOVEMENT | COMBAT
+    type: COLLECT_ITEM              # See quest types below
+    difficulty: HARD                # EASY | MEDIUM | HARD
+    target: DIAMOND                 # Material (COLLECT_ITEM) or entity (KILL_MOB/KILL_BOSS)
+    amount: 30                      # How many to collect / kill / jumps / blocks
+    display-item: DIAMOND           # Icon shown in the GUI (optional)
+    rewards:
+      money: 20000
+      points: 7
 
-  kill_zombies:
+  kill_zombie_easy:
+    name: "Zombie Hunter"
+    description: "Kill 10 zombies"
     category: COMBAT
     type: KILL_MOB
     difficulty: EASY
-    target: 50
-    target-mob: ZOMBIE
-    name: "Zombie Slayer"
-    description: "Kill 50 zombies"
+    target: ZOMBIE
+    amount: 10
+    display-item: ROTTEN_FLESH
+    rewards:
+      money: 1000
+      points: 1
 ```
+
+**Quest types:** `COLLECT_ITEM`, `KILL_MOB`, `KILL_BOSS`, `RUN_DISTANCE`, `SWIM_DISTANCE`, `JUMP`, `CROUCH_DISTANCE`.
+Movement and jump quests need only `amount` (no `target`).
+
+## Rewards
+
+Every quest's `rewards` block supports three optional keys, all granted on completion:
+
+| Key | Description |
+|-----|-------------|
+| `money` | Vault money deposited to the player (requires an economy plugin). |
+| `points` | QuestTracker points added to the player's category and global totals. |
+| `commands` | A list of commands run from the **server console** on completion. Works with vanilla commands **and any other plugin's commands**. A leading `/` is optional. |
+
+```yaml
+rewards:
+  money: 1000
+  points: 1
+  commands:
+    - "levels addxp 200 %player%"          # another plugin's command
+    - "give %player% diamond 5"            # vanilla command
+    - "/broadcast %player% finished %quest%!"   # leading slash is fine
+```
+
+### Reward command placeholders
+
+Commands are run from console with full permissions. The following placeholders are replaced before execution:
+
+| Placeholder | Replaced with |
+|-------------|---------------|
+| `%player%` / `%player_name%` | The completing player's name |
+| `%player_uuid%` | The player's UUID |
+| `%quest%` | The quest's display name |
+| `%quest_id%` | The quest's config id |
+| `%category%` | `ITEM` / `MOVEMENT` / `COMBAT` |
+| `%difficulty%` | `Easy` / `Medium` / `Hard` |
+| `%points%` | The quest's points reward |
+| `%money%` | The quest's money reward |
+
+If **PlaceholderAPI** is installed, any PlaceholderAPI placeholder (e.g. `%vault_eco_balance%`) is also resolved. Each command is run independently — a single failing command is logged and the rest still execute.
 
 ## Data Storage
 
@@ -150,7 +199,7 @@ Requires [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245
 
 ## Installation
 
-1. Place `QuestTracker.v1-BL.jar` in your server's `plugins/` folder.
+1. Place `QuestTracker.v1.1-BL.jar` in your server's `plugins/` folder.
 2. Ensure `VersionAdapter.jar` is also in the `plugins/` folder.
 3. (Optional) Add Vault + an economy plugin for money rewards.
 4. Restart the server.

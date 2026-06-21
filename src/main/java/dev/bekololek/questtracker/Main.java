@@ -32,6 +32,7 @@ public class Main extends JavaPlugin {
     private StatsManager statsManager;
 
     private VaultHook vaultHook;
+    private boolean placeholderApiEnabled;
 
     @Override
     public void onEnable() {
@@ -72,7 +73,7 @@ public class Main extends JavaPlugin {
         // Register commands
         registerCommands();
 
-        getLogger().info("Enabling QuestTracker.v1 - BL");
+        getLogger().info("Enabling QuestTracker.v1.1 - BL");
     }
 
     @Override
@@ -107,6 +108,7 @@ public class Main extends JavaPlugin {
         // PlaceholderAPI hook (optional - for holograms/scoreboards)
         if (getServer().getPluginManager().getPlugin("PlaceholderAPI") != null) {
             new QuestTrackerExpansion(this, statsManager).register();
+            placeholderApiEnabled = true;
             getLogger().info("PlaceholderAPI hook enabled - placeholders registered!");
         } else {
             getLogger().info("PlaceholderAPI not found (optional) - placeholders disabled.");
@@ -129,6 +131,10 @@ public class Main extends JavaPlugin {
 
     public boolean hasEconomy() {
         return vaultHook != null && vaultHook.isEnabled();
+    }
+
+    public boolean hasPlaceholderAPI() {
+        return placeholderApiEnabled;
     }
 
     public ConfigManager getConfigManager() {

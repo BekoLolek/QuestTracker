@@ -1,5 +1,5 @@
 name: QuestTracker
-version: '1'
+version: '1.1'
 main: dev.bekololek.questtracker.Main
 api-version: '1.19'
 description: Multi-category quest system with item collection, movement, and combat challenges

@@ -3,6 +3,32 @@
 #
 # Rewards: Easy=$1000, Medium=$5000, Hard=$20000
 # Points: Easy=1, Medium=3, Hard=7
+#
+# Each quest's "rewards" block supports three optional keys:
+#   money:    Vault money deposited to the player (requires an economy plugin)
+#   points:   QuestTracker points added to the player's category total
+#   commands: A list of console commands run on completion. Works with vanilla
+#             commands AND any other plugin's commands. A leading "/" is optional.
+#
+# Reward command placeholders:
+#   %player% / %player_name%   the completing player's name
+#   %player_uuid%              the player's UUID
+#   %quest%                    the quest's display name
+#   %quest_id%                 the quest's config id
+#   %category%                 ITEM / MOVEMENT / COMBAT
+#   %difficulty%               Easy / Medium / Hard
+#   %points%                   this quest's points reward
+#   %money%                    this quest's money reward
+#   Any PlaceholderAPI placeholder also resolves if PlaceholderAPI is installed.
+#
+# Example:
+#   rewards:
+#     money: 1000
+#     points: 1
+#     commands:
+#       - "levels addxp 200 %player%"
+#       - "give %player% dirt 400"
+#       - "broadcast %player% finished %quest%!"
 
 quests:
   # ============================================

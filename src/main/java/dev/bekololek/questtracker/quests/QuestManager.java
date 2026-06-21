@@ -306,12 +306,66 @@ public class QuestManager {
             player.sendMessage(ConfigManager.colorize(message));
         }
 
-        if (quest.getRewardCommands() != null) {
-            for (String command : quest.getRewardCommands()) {
-                String parsedCommand = command.replace("%player%", player.getName());
-                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), parsedCommand);
+        executeRewardCommands(player, quest);
+    }
+
+    /**
+     * Run the quest's reward commands from the server console. Supports vanilla and
+     * other-plugin commands. Each line may use built-in placeholders (see
+     * {@link #applyRewardPlaceholders}) plus any PlaceholderAPI placeholder when that
+     * plugin is installed. A leading slash is optional and stripped automatically.
+     */
+    private void executeRewardCommands(Player player, Quest quest) {
+        List<String> commands = quest.getRewardCommands();
+        if (commands == null || commands.isEmpty()) return;
+
+        // Console dispatch must happen on the main thread.
+        if (!Bukkit.isPrimaryThread()) {
+            Bukkit.getScheduler().runTask(plugin, () -> runRewardCommands(player, quest, commands));
+        } else {
+            runRewardCommands(player, quest, commands);
+        }
+    }
+
+    private void runRewardCommands(Player player, Quest quest, List<String> commands) {
+        for (String raw : commands) {
+            if (raw == null || raw.isBlank()) continue;
+
+            String command = applyRewardPlaceholders(raw.trim(), player, quest);
+
+            // PlaceholderAPI resolves anything our built-in placeholders didn't.
+            if (plugin.hasPlaceholderAPI()) {
+                command = me.clip.placeholderapi.PlaceholderAPI.setPlaceholders(player, command);
+            }
+
+            // dispatchCommand expects no leading slash.
+            if (command.startsWith("/")) {
+                command = command.substring(1);
+            }
+            if (command.isBlank()) continue;
+
+            try {
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
+            } catch (Exception e) {
+                plugin.getLogger().warning("Failed to run reward command for quest '"
+                        + quest.getId() + "': " + command);
+                e.printStackTrace();
             }
         }
+    }
+
+    /** Replace the built-in reward placeholders that don't depend on PlaceholderAPI. */
+    private String applyRewardPlaceholders(String command, Player player, Quest quest) {
+        return command
+                .replace("%player%", player.getName())
+                .replace("%player_name%", player.getName())
+                .replace("%player_uuid%", player.getUniqueId().toString())
+                .replace("%quest%", quest.getName())
+                .replace("%quest_id%", quest.getId())
+                .replace("%category%", quest.getCategory().getDisplayName())
+                .replace("%difficulty%", quest.getDifficulty().getDisplayName())
+                .replace("%points%", String.valueOf(quest.getPointsReward()))
+                .replace("%money%", String.format("%.2f", quest.getMoneyReward()));
     }
 
     /** Update quest progress and check completion. */
